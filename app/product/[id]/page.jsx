@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { assets } from "@/assets/assets";
 import ProductCard from "@/components/ProductCard";
 import Navbar from "@/components/Navbar";
@@ -17,16 +17,7 @@ const Product = () => {
     const { products, router, addToCart } = useAppContext()
 
     const [mainImage, setMainImage] = useState(null);
-    const [productData, setProductData] = useState(null);
-
-    const fetchProductData = async () => {
-        const product = products.find(product => product._id === id);
-        setProductData(product);
-    }
-
-    useEffect(() => {
-        fetchProductData();
-    }, [id, products.length])
+    const productData = products.find((product) => product._id === id);
 
     return productData ? (<>
         <Navbar />

@@ -2,7 +2,7 @@
 import { productsDummyData, userDummyData } from "@/assets/assets";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
-import { createContext, use, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 export const AppContext = createContext();
 
@@ -17,8 +17,8 @@ export const AppContextProvider = (props) => {
 
     const { user } = useUser()
 
-    const [products, setProducts] = useState([])
-    const [userData, setUserData] = useState(false)
+    const [products, setProducts] = useState(productsDummyData)
+    const [userData, setUserData] = useState(userDummyData)
     const [isSeller, setIsSeller] = useState(true)
     const [cartItems, setCartItems] = useState({})
 
@@ -75,14 +75,6 @@ export const AppContextProvider = (props) => {
         }
         return Math.floor(totalAmount * 100) / 100;
     }
-
-    useEffect(() => {
-        fetchProductData()
-    }, [])
-
-    useEffect(() => {
-        fetchUserData()
-    }, [])
 
     const value = {
         user,
