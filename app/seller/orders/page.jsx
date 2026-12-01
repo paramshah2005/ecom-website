@@ -1,30 +1,18 @@
 'use client';
-import React, { useEffect, useState } from "react";
 import { assets, orderDummyData } from "@/assets/assets";
 import Image from "next/image";
 import { useAppContext } from "@/context/AppContext";
 import Footer from "@/components/seller/Footer";
-import Loading from "@/components/Loading";
 
 const Orders = () => {
 
     const { currency } = useAppContext();
 
-    const [orders, setOrders] = useState([]);
-    const [loading, setLoading] = useState(true);
-
-    const fetchSellerOrders = async () => {
-        setOrders(orderDummyData);
-        setLoading(false);
-    }
-
-    useEffect(() => {
-        fetchSellerOrders();
-    }, []);
+    const orders = orderDummyData;
 
     return (
         <div className="flex-1 h-screen overflow-scroll flex flex-col justify-between text-sm">
-            {loading ? <Loading /> : <div className="md:p-10 p-4 space-y-5">
+            <div className="md:p-10 p-4 space-y-5">
                 <h2 className="text-lg font-medium">Orders</h2>
                 <div className="max-w-4xl rounded-md">
                     {orders.map((order, index) => (
@@ -64,7 +52,7 @@ const Orders = () => {
                         </div>
                     ))}
                 </div>
-            </div>}
+            </div>
             <Footer />
         </div>
     );
